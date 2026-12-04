@@ -84,8 +84,8 @@ export function drawShip(ctx, state, time) {
   ctx.save();
   ctx.translate(ship.x, ship.y);
   ctx.rotate(ship.angle);
-  // Drawn 1.25x life size: the silhouette has to read at contact-sheet size.
-  ctx.scale(1.25, 1.25);
+  // Drawn 1.7x life size: the silhouette has to read at contact-sheet size.
+  ctx.scale(1.7, 1.7);
   // Engine flame while thrusting: it flickers with time.
   if (ship.thrusting) {
     const flick = 14 + Math.sin(time * 40) * 5 + Math.random() * 4;
@@ -131,12 +131,13 @@ export function drawShip(ctx, state, time) {
   ctx.arc(-13, 13, 1.4, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
-  // A soft glow under the ship so it never melts into the dark.
+  // A soft amber halo behind the ship so the silhouette pops off the
+  // dark chart at contact-sheet size — the running-light colour, in-fiction.
   ctx.save();
-  ctx.globalAlpha = 0.16;
+  ctx.globalAlpha = 0.22;
   ctx.beginPath();
-  ctx.arc(ship.x, ship.y, 26, 0, Math.PI * 2);
-  ctx.fillStyle = '#9fc4ff';
+  ctx.arc(ship.x, ship.y, 38, 0, Math.PI * 2);
+  ctx.fillStyle = '#ffb347';
   ctx.fill();
   ctx.restore();
 }
